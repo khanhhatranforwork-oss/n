@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Từ vựng đề ôn HKI (2) - Tiếng Anh 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12301f;
+    --ink-soft:#3f5548;
+    --paper:#eef3ec;
+    --card:#ffffff;
+    --amber:#c8871a;
+    --amber-deep:#a86e10;
+    --good:#1f7a4d;
+    --good-bg:#e3f3e8;
+    --bad:#b23b2e;
+    --bad-bg:#fbe7e3;
+    --line: rgba(18,48,31,0.16);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:32px 16px 64px;
+    line-height:1.5;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px);
+    background-size: 100% 120px;
+    opacity:0.35;
+    z-index:0;
+  }
+  .wrap{ position:relative; z-index:1; width:100%; max-width:620px; }
+  header.top{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:22px; gap:12px;
+  }
+  header.top h1{
+    font-family:var(--serif); font-size:21px; font-weight:600; margin:0; letter-spacing:-0.01em;
+  }
+  header.top .tag{ font-size:13px; color:var(--ink-soft); white-space:nowrap; }
+  .progress-track{
+    height:6px; background:rgba(18,48,31,0.12); border-radius:3px; overflow:hidden; margin-bottom:36px;
+  }
+  .progress-fill{ height:100%; background:var(--amber); width:0%; transition:width .35s ease; }
+
+  .card{ background:var(--card); border:2px solid var(--ink); border-radius:6px; padding:32px 28px; }
+  .qmeta{ display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--ink-soft); margin-bottom:18px; }
+  .prompt-label{ font-size:13px; color:var(--ink-soft); margin-bottom:6px; }
+  .term{ font-family:var(--serif); font-size:26px; font-weight:700; line-height:1.25; margin:0 0 6px; }
+  .ipa{ font-size:15px; color:var(--amber-deep); margin:0 0 26px; font-weight:500; min-height:8px; }
+
+  .choices{ display:flex; flex-direction:column; gap:10px; }
+  .choice-btn{
+    text-align:left; background:var(--card); border:1.5px solid var(--ink); border-radius:5px;
+    padding:13px 16px; font-family:var(--sans); font-size:15px; color:var(--ink); cursor:pointer;
+    transition:background .15s ease;
+  }
+  .choice-btn:hover:not(:disabled){ background:#f1ede1; }
+  .choice-btn:disabled{ cursor:default; }
+  .choice-btn.correct{ background:var(--good-bg); border-color:var(--good); color:var(--good); font-weight:600; }
+  .choice-btn.wrong{ background:var(--bad-bg); border-color:var(--bad); color:var(--bad); font-weight:600; }
+
+  .feedback{ margin-top:20px; padding-top:18px; border-top:1px dashed var(--line); display:none; }
+  .feedback.show{ display:block; }
+  .fb-verdict{ font-weight:700; font-size:15px; margin-bottom:8px; }
+  .fb-verdict.good{ color:var(--good); }
+  .fb-verdict.bad{ color:var(--bad); }
+  .fb-meaning{ font-size:15px; }
+  .fb-example{ font-size:14px; color:var(--ink-soft); font-style:italic; margin-top:6px; }
+  .next-btn{
+    margin-top:20px; width:100%; font-family:var(--sans); font-weight:700; font-size:15px;
+    padding:13px; background:var(--amber); color:#2a1c02; border:none; border-radius:5px; cursor:pointer;
+  }
+  .next-btn:hover{ background:var(--amber-deep); color:#fff; }
+
+  .results h2{ font-family:var(--serif); font-size:28px; margin:0 0 6px; }
+  .score-big{ font-family:var(--serif); font-size:56px; font-weight:700; color:var(--amber-deep); margin:14px 0 4px; }
+  .score-sub{ color:var(--ink-soft); font-size:14px; margin-bottom:26px; }
+  .review-list{ list-style:none; padding:0; margin:0 0 24px; display:flex; flex-direction:column; gap:10px; }
+  .review-list li{ border-left:3px solid var(--bad); padding:8px 14px; background:var(--bad-bg); border-radius:0 4px 4px 0; font-size:14px; }
+  .review-list li b{ font-family:var(--serif); font-size:15px; }
+  .no-wrong{ font-size:14px; color:var(--good); margin-bottom:24px; }
+  .restart-btn{
+    width:100%; font-family:var(--sans); font-weight:700; font-size:15px; padding:14px;
+    background:var(--ink); color:var(--paper); border:none; border-radius:5px; cursor:pointer;
+  }
+
+  @media (max-width:480px){
+    .card{ padding:24px 18px; }
+    .term{ font-size:22px; }
+    .score-big{ font-size:44px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Từ vựng đề ôn HKI (2) - Tiếng Anh 11</h1>
+    <span class="tag" id="counterTag">1 / 67</span>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="card" id="quizCard"></div>
+</div>
+
+<script>
+// g: w = từ/cụm từ, s = cấu trúc/ngữ pháp, i = thành ngữ
+const VOCAB = [
+{"g": "h", "term": "digital eye strain", "ipa": "/ˈdɪdʒɪtl aɪ streɪn/", "meaning": "mỏi mắt do màn hình kỹ thuật số", "example": "To prevent digital eye strain, students should rest their eyes every thirty minutes."},
+{"g": "h", "term": "seasonal respiratory infections", "ipa": "/ˈsiːzənl ˈrespərətɔːri ɪnˈfekʃnz/", "meaning": "nhiễm trùng đường hô hấp theo mùa", "example": "Early treatment helps patients recover faster from seasonal respiratory infections."},
+{"g": "h", "term": "young delegates", "ipa": "/jʌŋ ˈdelɪɡəts/", "meaning": "đại biểu trẻ (= representatives)", "example": "It is essential for young delegates to respect diverse cultural customs."},
+{"g": "h", "term": "pedal-assist bikes", "ipa": "/ˈpedl əˈsɪst baɪks/", "meaning": "xe đạp trợ lực", "example": "Our pedal-assist bikes help daily commuters avoid rush-hour gridlock."},
+{"g": "h", "term": "docking stations", "ipa": "/ˈdɑːkɪŋ ˈsteɪʃnz/", "meaning": "trạm đỗ xe (đạp công cộng)", "example": "The map shows nearby docking stations."},
+{"g": "h", "term": "solar-powered hub", "ipa": "/ˈsoʊlər ˈpaʊərd hʌb/", "meaning": "trạm chạy bằng năng lượng mặt trời", "example": "Simply lock the bike at any solar-powered hub."},
+{"g": "h", "term": "intersections", "ipa": "/ˌɪntərˈsekʃnz/", "meaning": "giao lộ, ngã tư", "example": "The brake light alerts motorists when you slow down at intersections."},
+{"g": "h", "term": "facilitators", "ipa": "/fəˈsɪlɪteɪtərz/", "meaning": "người hướng dẫn, điều phối viên", "example": "Facilitators strongly recommend bringing old family letters."},
+{"g": "h", "term": "keepsake photos", "ipa": "/ˈkiːpseɪk ˈfoʊtoʊz/", "meaning": "ảnh kỷ niệm", "example": "Bring old letters or keepsake photos to the first session."},
+{"g": "h", "term": "spark", "ipa": "/spɑːrk/", "meaning": "khơi gợi, châm ngòi", "example": "Old photos can spark natural conversations."},
+{"g": "h", "term": "preventive care", "ipa": "/prɪˈventɪv ker/", "meaning": "chăm sóc phòng ngừa", "example": "When healthy choices feel achievable, preventive care becomes part of everyday culture."},
+{"g": "h", "term": "shady paths", "ipa": "/ˈʃeɪdi pæθs/", "meaning": "lối đi râm mát", "example": "Shady paths and safe bike lanes link daily places."},
+{"g": "h", "term": "leave out", "ipa": "/liːv aʊt/", "meaning": "bỏ sót, loại ra ngoài", "example": "Green changes must not leave out older or lower-income neighbors."},
+{"g": "w", "term": "intergenerational", "ipa": "/ˌɪntərˌdʒenəˈreɪʃənl/", "meaning": "liên thế hệ", "example": "An Intergenerational Digital Storytelling Workshop brings teens and grandparents together."},
+{"g": "w", "term": "workshop", "ipa": "/ˈwɜːrkʃɑːp/", "meaning": "buổi hội thảo, buổi thực hành", "example": "The center will hold a weekend workshop."},
+{"g": "w", "term": "turn down", "ipa": "/tɜːrn daʊn/", "meaning": "vặn nhỏ (âm lượng)", "example": "Would you mind turning down the volume of your headphones?"},
+{"g": "w", "term": "crisp", "ipa": "/krɪsp/", "meaning": "rõ nét, sắc (âm thanh)", "example": "Aim for crisp audio recordings."},
+{"g": "w", "term": "aloud", "ipa": "/əˈlaʊd/", "meaning": "thành tiếng (read aloud)", "example": "She read the story aloud to her grandmother."},
+{"g": "w", "term": "steady", "ipa": "/ˈstedi/", "meaning": "kiên định, đều đặn", "example": "Change takes steady leaders and talks with local people."},
+{"g": "w", "term": "green changes", "ipa": "/ɡriːn ˈtʃeɪndʒɪz/", "meaning": "những thay đổi thân thiện môi trường", "example": "Green changes should not leave out lower-income neighbors."},
+{"g": "w", "term": "car-heavy plans", "ipa": "/kɑːr ˈhevi plænz/", "meaning": "quy hoạch nặng về ô tô", "example": "Moving away from car-heavy plans takes steady leaders."},
+{"g": "w", "term": "break up", "ipa": "/breɪk ʌp/", "meaning": "chia cắt, phá vỡ (≠ join)", "example": "Old roads often break up green parks."},
+{"g": "w", "term": "get around", "ipa": "/ɡet əˈraʊnd/", "meaning": "tránh, lách qua (tắc đường)", "example": "Pedal-assist bikes help commuters get around rush-hour gridlock."},
+{"g": "w", "term": "oral histories", "ipa": "/ˈɔːrəl ˈhɪstəriz/", "meaning": "lịch sử truyền miệng", "example": "Families record oral histories and digitize vintage photographs."},
+{"g": "w", "term": "digitize", "ipa": "/ˈdɪdʒɪtaɪz/", "meaning": "số hóa", "example": "The project digitizes vintage photographs."},
+{"g": "w", "term": "mindful breathing", "ipa": "/ˈmaɪndfl ˈbriːðɪŋ/", "meaning": "hít thở chánh niệm", "example": "Practising mindful breathing helps anxious students fall asleep."},
+{"g": "w", "term": "floodgates", "ipa": "/ˈflʌdɡeɪts/", "meaning": "cửa xả lũ", "example": "Engineers tested the new automated floodgates."},
+{"g": "w", "term": "monsoon", "ipa": "/mɑːnˈsuːn/", "meaning": "gió mùa, mùa mưa", "example": "The city prepares for heavy monsoon storms."},
+{"g": "w", "term": "rooftop farm", "ipa": "/ˈruːftɑːp fɑːrm/", "meaning": "nông trại trên mái nhà", "example": "A rooftop farm suits densely populated neighborhoods."},
+{"g": "w", "term": "cardiovascular", "ipa": "/ˌkɑːrdioʊˈvæskjələr/", "meaning": "thuộc tim mạch", "example": "Evening walks are good for cardiovascular health."},
+{"g": "w", "term": "gridlock", "ipa": "/ˈɡrɪdlɑːk/", "meaning": "tình trạng tắc nghẽn giao thông", "example": "Avoid rush-hour gridlock."},
+{"g": "w", "term": "commuter", "ipa": "/kəˈmjuːtər/", "meaning": "người đi làm/học hằng ngày", "example": "Daily commuters switch to e-bikes."},
+{"g": "w", "term": "redeem", "ipa": "/rɪˈdiːm/", "meaning": "đổi (điểm thưởng) lấy quà", "example": "Redeem green points for free metro passes."},
+{"g": "w", "term": "motorist", "ipa": "/ˈmoʊtərɪst/", "meaning": "người lái ô tô", "example": "The light alerts motorists automatically."},
+{"g": "w", "term": "emissions", "ipa": "/ɪˈmɪʃnz/", "meaning": "khí thải", "example": "E-bikes lower carbon emissions."},
+{"g": "w", "term": "stereotype", "ipa": "/ˈsteriətaɪp/", "meaning": "định kiến, khuôn mẫu", "example": "Direct immersion replaces textbook stereotypes."},
+{"g": "w", "term": "solidarity", "ipa": "/ˌsɑːləˈdærəti/", "meaning": "sự đoàn kết", "example": "Exchanges strengthen long-term solidarity among ASEAN nations."},
+{"g": "w", "term": "negotiate", "ipa": "/nɪˈɡoʊʃieɪt/", "meaning": "đàm phán, thương lượng", "example": "Forums sharpen the ability to negotiate respectfully."},
+{"g": "w", "term": "immersion", "ipa": "/ɪˈmɜːrʒn/", "meaning": "sự hòa mình, đắm mình", "example": "Such direct immersion builds appreciation for other cultures."},
+{"g": "w", "term": "dietitian", "ipa": "/ˌdaɪəˈtɪʃn/", "meaning": "chuyên gia dinh dưỡng", "example": "We hope to invite a local sports dietitian."},
+{"g": "w", "term": "receptive", "ipa": "/rɪˈseptɪv/", "meaning": "dễ tiếp thu, cởi mở", "example": "Teens become more receptive to advice when they feel heard."},
+{"g": "w", "term": "wearables", "ipa": "/ˈwerəblz/", "meaning": "thiết bị đeo thông minh", "example": "Modern wearables empower individuals to take charge of their well-being."},
+{"g": "w", "term": "chronic illness", "ipa": "/ˈkrɑːnɪk ˈɪlnəs/", "meaning": "bệnh mãn tính", "example": "Minor fatigue can turn into chronic illness."},
+{"g": "w", "term": "resilience", "ipa": "/rɪˈzɪliəns/", "meaning": "khả năng phục hồi, sức bền", "example": "Young people build lifelong resilience."},
+{"g": "w", "term": "walkable", "ipa": "/ˈwɔːkəbl/", "meaning": "thuận tiện cho đi bộ", "example": "Walkable areas bring clear health gains."},
+{"g": "w", "term": "mix-up", "ipa": "/ˈmɪks ʌp/", "meaning": "sự nhầm lẫn", "example": "Small mix-ups about due dates can cause worry."},
+{"g": "w", "term": "affordable", "ipa": "/əˈfɔːrdəbl/", "meaning": "giá phải chăng", "example": "Keep homes near bus stops affordable."},
+{"g": "w", "term": "drainage", "ipa": "/ˈdreɪnɪdʒ/", "meaning": "hệ thống thoát nước", "example": "Cities redesign drainage and waste pipelines."},
+{"g": "s", "term": "appreciate + V-ing", "ipa": "", "meaning": "sau appreciate dùng V-ing", "example": "Riders appreciate checking real-time battery levels."},
+{"g": "s", "term": "recommend + V-ing", "ipa": "", "meaning": "sau recommend (không có that) dùng V-ing", "example": "Facilitators recommend bringing old family letters."},
+{"g": "s", "term": "watch + O + V (nguyên mẫu)", "ipa": "", "meaning": "xem ai làm trọn vẹn một việc", "example": "We look forward to watching generations craft stories."},
+{"g": "s", "term": "don't have to + V", "ipa": "", "meaning": "không cần phải (khác mustn't = cấm)", "example": "You don't have to own a parking space."},
+{"g": "s", "term": "Would you mind + V-ing?", "ipa": "", "meaning": "lời đề nghị lịch sự: bạn có phiền... không", "example": "Would you mind turning down the volume?"},
+{"g": "s", "term": "not only ... but also ...", "ipa": "", "meaning": "không những... mà còn (hai vế song song)", "example": "These insights not only boost awareness but also motivate change."},
+{"g": "s", "term": "since + mốc → have/has + V3", "ipa": "", "meaning": "hành động từ mốc quá khứ đến nay (hiện tại hoàn thành)", "example": "Since early 2024, this initiative has helped over 300 families."},
+{"g": "s", "term": "for + khoảng thời gian → have been V-ing", "ipa": "", "meaning": "hành động bắt đầu trong quá khứ, còn tiếp diễn", "example": "Authorities have been installing monitors for three years."},
+{"g": "s", "term": "N + V3 (rút gọn bị động)", "ipa": "", "meaning": "rút gọn mệnh đề quan hệ bị động bằng V3", "example": "clips produced by student-grandparent pairs"},
+{"g": "s", "term": "N + V-ing (rút gọn chủ động)", "ipa": "", "meaning": "rút gọn mệnh đề quan hệ chủ động bằng V-ing", "example": "Individuals reviewing weekly summaries often notice patterns."},
+{"g": "s", "term": "Built to + V, S + V (rút gọn bị động đầu câu)", "ipa": "", "meaning": "chủ ngữ mệnh đề chính phải là vật được thiết kế để làm gì", "example": "Built to track heart rate, wearables empower users."},
+{"g": "s", "term": "V-ing làm chủ ngữ + V(số ít)", "ipa": "", "meaning": "cụm V-ing là chủ ngữ thì động từ chia số ít", "example": "Choosing an e-bike lowers emissions."},
+{"g": "s", "term": "Instead of + V-ing / N", "ipa": "", "meaning": "thay vì (đứng trước V-ing hoặc danh từ)", "example": "Instead of dismissing ideas, parents can ask open questions."},
+{"g": "s", "term": "Rather than + V", "ipa": "", "meaning": "thay vì (so sánh hai hành động, sau đó dùng V/V-ing)", "example": "Rather than waiting, users can adjust routines promptly."},
+{"g": "s", "term": "It is essential for sb to V", "ipa": "", "meaning": "điều thiết yếu là ai đó phải làm gì", "example": "It is essential for young delegates to respect customs."},
+{"g": "s", "term": "stop + N + from + V-ing", "ipa": "", "meaning": "ngăn cái gì khỏi việc gì", "example": "Plans stop green changes from leaving out older people."},
+{"g": "s", "term": "help + O + (to) V", "ipa": "", "meaning": "giúp ai làm gì", "example": "These activities help students improve teamwork skills."},
+{"g": "s", "term": "encourage + O + to V", "ipa": "", "meaning": "khuyến khích ai làm gì", "example": "The fair will encourage students to replace sugary snacks."},
+{"g": "s", "term": "To V, S + V (mục đích)", "ipa": "", "meaning": "dùng to-V đầu câu để chỉ mục đích", "example": "To prevent eye strain, students should rest their eyes."}
+];
+
+const LABELS = {
+  h: "★ Từ được highlight trong đề: nghĩa là gì?",
+  w: "Từ / cụm từ này có nghĩa là gì?",
+  s: "Cấu trúc này có nghĩa / cách dùng gì?"
+};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+let order = [];
+let current = 0;
+let score = 0;
+let wrongItems = [];
+let answered = false;
+
+function startQuiz(){
+  order = shuffle(VOCAB);
+  current = 0;
+  score = 0;
+  wrongItems = [];
+  renderQuestion();
+}
+
+// Ưu tiên đáp án nhiễu cùng nhóm (từ / cấu trúc / thành ngữ) để câu hỏi hợp lý hơn
+function buildChoices(correctItem){
+  const others = VOCAB.filter(v=>v.meaning!==correctItem.meaning);
+  const same = shuffle(others.filter(v=>v.g===correctItem.g));
+  const diff = shuffle(others.filter(v=>v.g!==correctItem.g));
+  const distractors = same.concat(diff).slice(0,3).map(v=>v.meaning);
+  return shuffle([correctItem.meaning, ...distractors]);
+}
+
+function renderQuestion(){
+  answered = false;
+  const total = order.length;
+  document.getElementById('counterTag').textContent = (current+1)+" / "+total;
+  document.getElementById('progressFill').style.width = ((current)/total*100)+"%";
+
+  const item = order[current];
+  const card = document.getElementById('quizCard');
+
+  let bodyHtml = `
+    <div class="qmeta"><span>Câu ${current+1} / ${total}</span></div>
+    <div class="prompt-label">${LABELS[item.g]}</div>
+    <div class="term">${esc(item.term)}</div>
+    <div class="ipa">${esc(item.ipa)}</div>
+    <div class="choices" id="choicesBox">
+  `;
+  buildChoices(item).forEach(c=>{
+    bodyHtml += `<button class="choice-btn" data-answer="${encodeURIComponent(c)}" onclick="handleChoice(this)">${esc(c)}</button>`;
+  });
+  bodyHtml += `</div><div class="feedback" id="feedbackBox"></div>`;
+
+  card.innerHTML = bodyHtml;
+}
+
+function showFeedback(isCorrect, item){
+  const fb = document.getElementById('feedbackBox');
+  fb.classList.add('show');
+  fb.innerHTML = `
+    <div class="fb-verdict ${isCorrect?'good':'bad'}">${isCorrect ? 'Chính xác!' : 'Chưa đúng.'}</div>
+    <div class="fb-meaning">Nghĩa đúng: <strong>${esc(item.meaning)}</strong></div>
+    <div class="fb-example">Ví dụ: ${esc(item.example)}</div>
+  `;
+  const btn = document.createElement('button');
+  btn.className = 'next-btn';
+  btn.textContent = (current === order.length-1) ? 'Xem kết quả' : 'Câu tiếp theo';
+  btn.onclick = goNext;
+  fb.appendChild(btn);
+}
+
+function handleChoice(btn){
+  if(answered) return;
+  answered = true;
+  const item = order[current];
+  const chosen = decodeURIComponent(btn.getAttribute('data-answer'));
+  const isCorrect = chosen === item.meaning;
+
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.disabled = true;
+    const val = decodeURIComponent(b.getAttribute('data-answer'));
+    if(val === item.meaning) b.classList.add('correct');
+    else if(b===btn) b.classList.add('wrong');
+  });
+
+  if(isCorrect) score++;
+  else wrongItems.push(item);
+
+  showFeedback(isCorrect, item);
+}
+
+function goNext(){
+  if(current === order.length-1){
+    renderResults();
+  } else {
+    current++;
+    renderQuestion();
+  }
+}
+
+function renderResults(){
+  document.getElementById('progressFill').style.width = "100%";
+  document.getElementById('counterTag').textContent = order.length+" / "+order.length;
+  const total = order.length;
+  const pct = Math.round(score/total*100);
+
+  let html = `
+    <div class="results">
+      <h2>Hoàn thành!</h2>
+      <div class="score-big">${score}/${total}</div>
+      <div class="score-sub">Bạn đã trả lời đúng ${pct}% số câu hỏi.</div>
+  `;
+
+  if(wrongItems.length === 0){
+    html += `<div class="no-wrong">Xuất sắc! Không có câu nào sai.</div>`;
+  } else {
+    html += `<ul class="review-list">`;
+    wrongItems.forEach(item=>{
+      html += `<li><b>${esc(item.term)}</b> — ${esc(item.meaning)}</li>`;
+    });
+    html += `</ul>`;
+  }
+
+  html += `<button class="restart-btn" onclick="startQuiz()">Làm lại từ đầu</button></div>`;
+
+  document.getElementById('quizCard').innerHTML = html;
+}
+
+startQuiz();
+</script>
+</body>
+</html>
